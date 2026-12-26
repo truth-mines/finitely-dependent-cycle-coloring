@@ -9,16 +9,19 @@ project:
     Problem 1; `arXiv:1707.09374v1`, §6, Open Problem (i)).
     First (`one_dependent_cycles`), for every `q ≥ 5`, we prove the existence of a single dihedral-
     and color-symmetric family `p` of one-dependent proper `q`-colorings across all cycle sizes
-    `n ≥ 2` (in particular all `n ≥ 3`) with common contiguous-interval marginals `c` satisfying
-    `CycleLaws p c`.
+    `n ≥ 2` (in particular all `n ≥ 3`) with common marginals `c` on contiguous intervals leaving
+    at least `1` unobserved site on the cycle (`|w| + 1 ≤ n`, and jointly across intervals
+    separated by gaps of at least `1` unobserved site), satisfying `CycleLaws p c`.
     Second (`mallows_k_dependent_cycles`), for every `k ≥ 1` and `q ≥ 3` satisfying
     `2 * (k + 1) < q * k` (including `(k, q) = (1, 5)`, `(2, 4)`, `(3, 3)`), we prove the
     existence of `t ∈ (0, 1)` solving the Mallows tuning equation
     `q * t * [k]_t = (1 + t) * [k + 1]_t` together with a dihedral- and color-symmetric family `p`
     of `k`-dependent proper `q`-colorings across all cycle sizes `n ≥ 2` satisfying
-    `KCycleLaws k p (mallowsColoring q t)`, whose contiguous-interval marginals agree exactly with
-    the finite-interval Mallows coloring law `P^{col}_{t, q}` of Holroyd, Hutchcroft, and Levy
-    (*Ann. Probab.* 48(1) (2020), 343–379; `arXiv:1706.09526v1`, §2–§3).
+    `KCycleLaws k p (mallowsColoring q t)`, whose marginals on contiguous intervals leaving at
+    least `k` unobserved sites on the cycle (`|w| + k ≤ n`, and jointly across intervals separated
+    by gaps of at least `k` unobserved sites) agree exactly with the finite-interval Mallows
+    coloring law `P^{col}_{t, q}` of Holroyd, Hutchcroft, and Levy (*Ann. Probab.* 48(1) (2020),
+    343–379; `arXiv:1706.09526v1`, §2–§3).
     `Challenge.lean` defines `marginal`, `CycleLaws`, `qInt`, `invCount`, `IsProperBuilding`,
     `buildingNumber`, `mallowsPartition`, `mallowsColoring`, `sumGap`, `kmarginal`, `cycleLength`,
     and `KCycleLaws` and states both headline theorems (`one_dependent_cycles` and
@@ -89,26 +92,34 @@ sources:
   - title: "Mallows permutations and finite dependence"
     type: paper
     id: "doi:10.1214/19-AOP1363"
-    location: "The Annals of Probability 48(1) (2020), 343–379, §2–§3"
+    location: "The Annals of Probability 48(1) (2020), 343–379, §2–§3 (Lemma 15, Proposition 16, Lemma 17, Proposition 18)"
     authors:
       - Alexander E. Holroyd
       - Tom Hutchcroft
       - Avi Levy
-    relationship: background
+    relationship: adapts
     note: >-
       Introduces the proper building relation `σ ⊢ w`, building numbers `B_t(w)`, partition
       function `Z(t, q, n)`, Mallows tuning equation `q * t * [k]_t = (1 + t) * [k + 1]_t`, and
-      finite-interval Mallows coloring marginals `P^{col}_{t, q}` on `ℤ`.
+      finite-interval Mallows coloring marginals `P^{col}_{t, q}` on `ℤ`. Our internal modules
+      `MallowsPerm.lean` and `MallowsBuilding.lean` formalize its building-number recurrences
+      (Lemma 15), one-site consistency (Proposition 16), tuned partition identity (Lemma 17), and
+      line `k`-gap factorization (Proposition 18), which `MallowsSeries.lean` and `KGap.lean` then
+      extend from `ℤ` to all finite cycles (`n ≥ 2`) via the untranslated Euler-log cycle series.
   - title: "Mallows permutations and finite dependence (arXiv preprint)"
     type: paper
     id: "arxiv:1706.09526"
-    location: "arXiv:1706.09526v1, §2–§3, eq. (7)–(8)"
+    location: "arXiv:1706.09526v1, §2–§3, eq. (7)–(8) (preprint version of doi:10.1214/19-AOP1363)"
     authors:
       - Alexander E. Holroyd
       - Tom Hutchcroft
       - Avi Levy
-    relationship: background
-    note: "Preprint version of Holroyd–Hutchcroft–Levy (Ann. Probab. 48(1), 2020)."
+    relationship: adapts
+    note: >-
+      Preprint version of Holroyd–Hutchcroft–Levy (Ann. Probab. 48(1), 2020,
+      doi:10.1214/19-AOP1363), whose Lemma 15, Proposition 16, Lemma 17, and Proposition 18 are
+      formalized in `MallowsPerm.lean` and `MallowsBuilding.lean` and extended to cycles in
+      `MallowsSeries.lean` and `KGap.lean`.
 related_formalizations:
   - id: "https://github.com/tomato414941/truth-mines/tree/d757277106f188caf9a0363edda7b6af52a6d2eb/TruthMines/Results/CycleColoring"
     relationship: adapts
@@ -155,16 +166,22 @@ automation:
     Lean's kernel.
 fidelity:
   divergences: >-
-    Three modeling and scope details deserve explicit disclosure:
-    (1) Cycle length `n ≥ 2` versus `n ≥ 3`: Holroyd–Hutchcroft–Levy (*ECP* 2018, §6, Problem 1)
+    Four modeling and scope details deserve explicit disclosure:
+    (1) Complementary-gap condition on interval marginals: in `KCycleLaws.independent`, every block
+    `(g, w)` carries a gap `g ≥ k` of unobserved sites, so for a single observed contiguous
+    interval `w` on an `n`-cycle the exact Mallows marginal identity `kmarginal p [] [(n - |w|, w)]
+    = mallowsColoring q t w` applies when at least `k` sites remain unobserved (`|w| + k ≤ n`),
+    and likewise jointly across blocks separated by gaps of length `≥ k`. Similarly, in
+    `CycleLaws.independent`, single-interval agreement with `c` applies when `|w| + 1 ≤ n`.
+    (2) Cycle length `n ≥ 2` versus `n ≥ 3`: Holroyd–Hutchcroft–Levy (*ECP* 2018, §6, Problem 1)
     poses the question for cycles of length `n ≥ 3`. Both `CycleLaws` and `KCycleLaws` quantify
     uniformly over all cycle sizes `n ≥ 2` (reading the 2-cycle edge in both directions), which
     strictly implies all `n ≥ 3`.
-    (2) Total probability mass in `CycleLaws` versus `KCycleLaws`: `KCycleLaws` states
+    (3) Total probability mass in `CycleLaws` versus `KCycleLaws`: `KCycleLaws` states
     `total : ∀ n, 2 ≤ n → (∑ w : Fin n → α, p (List.ofFn w)) = 1` explicitly. In `CycleLaws`,
     the same normalization is implied directly by `independent` on `blocks = List.replicate n []`
     together with `empty : c [] = 1`.
-    (3) Prior-art boundary: live queries against `https://data.palomar-registry.org/api/v1/results`
+    (4) Prior-art boundary: live queries against `https://data.palomar-registry.org/api/v1/results`
     on 2026-12-26 across 4,677 entries / 3,496 projects for `Holroyd`, `finitely dependent`,
     `cycle coloring`, and `Mallows` found zero existing Palomar entries on Holroyd–Hutchcroft–Levy
     finitely dependent cycle coloring or its Mallows analogue; exhaustive verification of global

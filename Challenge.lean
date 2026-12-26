@@ -27,12 +27,14 @@ in both directions), and hence in particular for all `n ≥ 3`.
 
 Headline theorems:
 1. `one_dependent_cycles`: for every `q ≥ 5`, there exist dihedral- and color-symmetric
-   one-dependent proper `q`-colorings of all cycles (`n ≥ 2`) with common interval marginals.
+   one-dependent proper `q`-colorings of all cycles (`n ≥ 2`) with common marginals `c` on
+   contiguous intervals leaving at least one unobserved site on the cycle (`|w| + 1 ≤ n`).
 2. `mallows_k_dependent_cycles`: for every `k ≥ 1` and `q ≥ 3` satisfying `2 * (k + 1) < q * k`
    (including `(1, 5)`, `(2, 4)`, `(3, 3)`), there exist `t ∈ (0, 1)` solving the Mallows tuning
    equation `q * t * [k]_t = (1 + t) * [k + 1]_t` and dihedral- and color-symmetric `k`-dependent
-   proper `q`-colorings of all cycles (`n ≥ 2`) whose contiguous-interval marginals equal the
-   Mallows coloring law `mallowsColoring q t`.
+   proper `q`-colorings of all cycles (`n ≥ 2`) whose marginals on contiguous intervals leaving at
+   least `k` unobserved sites on the cycle (`|w| + k ≤ n`, and jointly across intervals separated by
+   gaps of length at least `k`) equal the Mallows coloring law `mallowsColoring q t`.
 -/
 
 @[expose] public section
@@ -125,7 +127,8 @@ structure KCycleLaws (k : ℕ) (p c : List α → ℝ) : Prop where
     kmarginal p [] blocks = (blocks.map fun b => c b.2).prod
 
 /-- For every `q ≥ 5`, there exist dihedral- and color-symmetric one-dependent proper
-`q`-colorings of all cycles (`n ≥ 2`), with common interval marginals. -/
+`q`-colorings of all cycles (`n ≥ 2`), with common marginals on contiguous intervals leaving at
+least one unobserved site on the cycle (`|w| + 1 ≤ n`). -/
 theorem one_dependent_cycles :
     ∀ (q : ℕ), 5 ≤ q → ∃ p c : List (Fin q) → ℝ, CycleLaws p c := by
   sorry
@@ -135,8 +138,9 @@ and Levy (*Electron. Commun. Probab.* **23** (2018), Paper No. 64, §6, Problem 
 `arXiv:1707.09374v1`, §6, Open Problem (i)): for every `k ≥ 1` and `q ≥ 3` with
 `2 * (k + 1) < q * k`, there exist `t ∈ (0, 1)` solving the Mallows tuning equation
 `q * t * [k]_t = (1 + t) * [k + 1]_t` and dihedral- and color-symmetric `k`-dependent proper
-`q`-colorings of all cycles (`n ≥ 2`, hence all `n ≥ 3`) whose contiguous-interval marginals
-equal `mallowsColoring q t`. -/
+`q`-colorings of all cycles (`n ≥ 2`, hence all `n ≥ 3`) whose marginals on contiguous intervals
+leaving at least `k` unobserved sites on the cycle (`|w| + k ≤ n`, and jointly across intervals
+separated by gaps of length at least `k`) equal `mallowsColoring q t`. -/
 theorem mallows_k_dependent_cycles :
     ∀ (k q : ℕ), 1 ≤ k → 3 ≤ q → 2 * (k + 1) < q * k →
       ∃ t : ℝ, 0 < t ∧ t < 1 ∧

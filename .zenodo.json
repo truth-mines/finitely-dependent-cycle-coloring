@@ -1,7 +1,7 @@
 {
   "title": "Symmetric Finitely Dependent Proper Colorings of Cycles and the Mallows Cycle Analogue",
   "upload_type": "software",
-  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving the existence of dihedral- and color-symmetric one-dependent proper q-colorings of all cycles (n >= 2) for every q >= 5, and resolving the Mallows cycle-analogue open problem of Holroyd, Hutchcroft, and Levy (Electron. Commun. Probab. 23, 2018, §6, Problem 1) by constructing dihedral- and color-symmetric k-dependent proper q-colorings of all cycles (n >= 2) whose contiguous-interval marginals equal the Mallows coloring law P^{col}_{t, q} for all k >= 1, q >= 3 satisfying 2(k + 1) < qk.",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving the existence of dihedral- and color-symmetric one-dependent proper q-colorings of all cycles (n >= 2) for every q >= 5, and resolving the Mallows cycle-analogue open problem of Holroyd, Hutchcroft, and Levy (Electron. Commun. Probab. 23, 2018, §6, Problem 1) by constructing dihedral- and color-symmetric k-dependent proper q-colorings of all cycles (n >= 2) whose marginals on contiguous intervals leaving at least k unobserved sites on the cycle (|w| + k <= n) equal the Mallows coloring law P^{col}_{t, q} for all k >= 1, q >= 3 satisfying 2(k + 1) < qk.",
   "creators": [
     {
       "name": "Tanaka, Toru",

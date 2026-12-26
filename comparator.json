@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "definition_names": [
+    "CycleColoring.marginal",
+    "CycleColoring.qInt",
+    "CycleColoring.invCount",
+    "CycleColoring.IsProperBuilding",
+    "CycleColoring.buildingNumber",
+    "CycleColoring.mallowsPartition",
+    "CycleColoring.mallowsColoring",
+    "CycleColoring.sumGap",
+    "CycleColoring.kmarginal",
+    "CycleColoring.cycleLength"
+  ],
+  "theorem_names": [
+    "CycleColoring.one_dependent_cycles",
+    "CycleColoring.mallows_k_dependent_cycles"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
